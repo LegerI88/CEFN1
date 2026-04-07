@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Aventures de Jade Orcompter – Niveau 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #1a3a6b;
+    --bleu-clair: #2563a8;
+    --orange: #e87722;
+    --orange-clair: #f5a94e;
+    --rouge: #c0392b;
+    --vert: #27ae60;
+    --jaune: #f9e54e;
+    --gris-clair: #f4f6fa;
+    --ombre: 0 4px 18px rgba(26,58,107,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #e8f0fb 0%, #fef9ec 60%, #fde8d8 100%);
+    min-height: 100vh;
+    color: var(--bleu);
+  }
+  .hero {
+    background: linear-gradient(120deg, var(--bleu) 60%, var(--bleu-clair) 100%);
+    color: white;
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🪙💰🗝️✨💎';
+    font-size: 2.5rem;
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    letter-spacing: 20px;
+    opacity: 0.15;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+    line-height: 1.15;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem;
+    margin-top: 14px;
+    opacity: 0.88;
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+    font-weight: 600;
+  }
+  .badge-niveau {
+    display: inline-block;
+    margin-top: 18px;
+    background: var(--orange);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    padding: 6px 22px;
+    border-radius: 50px;
+    box-shadow: 0 3px 0 #b05000;
+  }
+  .intro-box {
+    max-width: 750px;
+    margin: 30px auto 10px;
+    background: white;
+    border-radius: 20px;
+    padding: 24px 30px;
+    box-shadow: var(--ombre);
+    border-left: 6px solid var(--orange);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .intro-box .mission {
+    color: var(--orange);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .section-block { max-width: 820px; margin: 30px auto; padding: 0 16px; }
+  .section-label {
+    display: inline-block;
+    background: var(--rouge);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 5px 18px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .section-label.math { background: var(--bleu); }
+  .section-label.culture { background: var(--vert); }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.7rem;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .card {
+    background: white;
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: var(--ombre);
+    margin-bottom: 22px;
+  }
+  .card-story {
+    background: var(--gris-clair);
+    border-left: 5px solid var(--orange-clair);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #333;
+    font-style: italic;
+  }
+  .consigne { font-weight: 800; color: var(--bleu); margin-bottom: 14px; font-size: 1rem; }
+  .btn-check {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 26px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #b05000;
+    transition: transform 0.1s;
+  }
+  .btn-check:hover { transform: translateY(-2px); }
+  .btn-check.blue { background: var(--bleu); box-shadow: 0 3px 0 #0a1f40; }
+  .btn-check.green { background: var(--vert); box-shadow: 0 3px 0 #1a7a45; }
+  .btn-check.rouge { background: var(--rouge); box-shadow: 0 3px 0 #7a1010; }
+
+  /* Crossword */
+  #cwTable { border-collapse: separate; border-spacing: 3px; margin-bottom: 16px; }
+  #cwTable td { width: 36px; height: 36px; border: none; padding: 0; }
+  #cwTable td.ac {
+    border: 2px solid #c0cfe8;
+    border-radius: 4px;
+    background: white;
+    position: relative;
+  }
+  #cwTable td.ac input {
+    width: 100%; height: 100%;
+    border: none; outline: none;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    color: var(--bleu);
+    background: transparent;
+    text-transform: uppercase;
+  }
+  #cwTable td.ac .cn {
+    position: absolute;
+    top: 1px; left: 2px;
+    font-size: 0.5rem;
+    font-weight: 800;
+    color: var(--orange);
+    pointer-events: none;
+  }
+  #cwTable td.ac.ok  { background: #d4edda; border-color: var(--vert); }
+  #cwTable td.ac.ko  { background: #fde8e8; border-color: var(--rouge); }
+  .clue-group { margin-bottom: 12px; }
+  .clue-group h4 { font-family: 'Fredoka One', cursive; color: var(--bleu); font-size: 1rem; margin-bottom: 6px; }
+  .clue-group li { font-size: 0.92rem; margin-left: 16px; margin-bottom: 4px; color: #333; list-style: none; }
+  .clue-group li span { color: var(--orange); font-weight: 800; }
+
+  /* Expressions */
+  .match-container { display: flex; gap: 20px; flex-wrap: wrap; }
+  .match-col { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+  .match-item {
+    background: var(--gris-clair);
+    border: 2px solid #c0cfe8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bleu);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .match-item:hover { border-color: var(--orange); background: #fff3e0; }
+  .match-item.selected { background: var(--orange); color: white; border-color: var(--orange); }
+  .match-item.matched { background: #d4edda; border-color: var(--vert); cursor: default; }
+  .match-item.def { font-style: italic; font-weight: 600; color: #444; }
+
+  /* Texte à trous */
+  .fill-text { font-size: 1.05rem; line-height: 2.4; color: #222; }
+  .fill-text .blank {
+    display: inline-block;
+    min-width: 130px;
+    border-bottom: 2px solid var(--bleu);
+    margin: 0 4px;
+    padding: 0 6px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--bleu-clair);
+    text-align: center;
+    vertical-align: bottom;
+    cursor: pointer;
+  }
+  .fill-text .blank:hover { border-bottom-color: var(--orange); }
+  .word-bank { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .word-chip {
+    background: var(--bleu);
+    color: white;
+    border-radius: 50px;
+    padding: 5px 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .word-chip:hover { background: var(--orange); }
+  .word-chip.used { background: #ccc; cursor: default; pointer-events: none; }
+  .word-chip.active { background: var(--orange); outline: 3px solid #b05000; }
+
+  /* Charade */
+  .charade-box {
+    background: linear-gradient(135deg, #e8f0fb, #fef9ec);
+    border: 2px dashed var(--bleu-clair);
+    border-radius: 14px;
+    padding: 20px 26px;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--bleu);
+  }
+  .charade-input-row { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .charade-input {
+    border: 2px solid var(--bleu);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--bleu);
+    outline: none;
+    width: 200px;
+    text-align: center;
+  }
+
+  /* Calculs */
+  .calc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:600px) { .calc-cols { grid-template-columns: 1fr; } }
+  .calc-sub { background: var(--gris-clair); border-radius: 12px; padding: 16px 18px; }
+  .calc-problem { font-size: 0.97rem; line-height: 2.2; color: #222; }
+  .calc-problem input[type="text"] {
+    display: inline-block;
+    width: 80px;
+    border: none;
+    border-bottom: 2px solid var(--orange);
+    background: transparent;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--orange);
+    text-align: center;
+    outline: none;
+  }
+
+  /* QCM */
+  .qcm-options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .qcm-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gris-clair);
+    border: 2px solid #c0cfe8;
+    border-radius: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--bleu);
+    transition: all 0.2s;
+  }
+  .qcm-option:hover { border-color: var(--orange); background: #fff3e0; }
+  .qcm-option.correct { border-color: var(--vert); background: #d4edda; color: var(--bleu); }
+  .qcm-option.wrong   { border-color: var(--rouge); background: #fde8e8; color: var(--rouge); }
+  .qcm-radio { width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 50%; flex-shrink: 0; }
+
+  /* Billets */
+  .billet-card {
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .billet-card:hover { transform: scale(1.03); }
+  .billet-card.selected { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-clair); }
+  .billet-valeur { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 4px; }
+  .billet-label { font-size: 0.78rem; font-weight: 700; opacity: 0.7; }
+
+  /* Score */
+  .score-bar { max-width: 820px; margin: 0 auto 20px; padding: 0 16px; }
+  .score-inner {
+    background: white;
+    border-radius: 50px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--ombre);
+  }
+  .score-label { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--bleu); }
+  .keys-display { display: flex; gap: 6px; flex-wrap: wrap; }
+  .key-icon { font-size: 1.4rem; filter: grayscale(1) opacity(0.3); transition: filter 0.3s; }
+  .key-icon.earned { filter: none; }
+  .score-total { margin-left: auto; font-family: 'Fredoka One', cursive; color: var(--orange); font-size: 1.2rem; }
+
+  /* Feedback */
+  .feedback { margin-top: 12px; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 1rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #d4edda; color: var(--vert); }
+  .feedback.ko { background: #fde8e8; color: var(--rouge); }
+
+  /* Final */
+  .final-box { max-width: 820px; margin: 20px auto 40px; padding: 0 16px; }
+  .final-card {
+    background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
+    color: white;
+    border-radius: 20px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: var(--ombre);
+  }
+  .final-card h2 { font-family: 'Fredoka One', cursive; font-size: 2rem; margin-bottom: 10px; }
+  .final-card p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 18px; }
+  .coffre-emoji { font-size: 4rem; margin-bottom: 10px; display: block; }
+  .divider { max-width: 820px; margin: 8px auto; border: none; border-top: 2px dashed #c0cfe8; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Les Aventures<br>de Jade Orcompter</h1>
+  <div class="subtitle">Aide Jade à ouvrir le coffre-fort ! Collecte des clefs en répondant correctement à chaque étape.</div>
+  <div class="badge-niveau">🗝️ Niveau 1 – Cahier d'Éducation Financière</div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="score-bar" style="margin-top:24px;">
+  <div class="score-inner">
+    <div class="score-label">🗝️ Mes clefs :</div>
+    <div class="keys-display" id="keysDisplay"></div>
+    <div class="score-total" id="scoreTotal">0 / 15</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro-box">
+  <div class="mission">🎯 Ta mission :</div>
+  À chaque étape, récupère des clefs en donnant les bonnes réponses. Si tu en trouves suffisamment, tu pourras peut-être découvrir le trésor qui se cache dans le coffre. <strong>15 clefs sont nécessaires pour ouvrir le coffre !</strong>
+</div>
+
+<!-- ===== FRANÇAIS ===== -->
+<div class="section-block">
+  <div class="section-label">📚 FRANÇAIS</div>
+
+  <!-- MOTS FLÉCHÉS -->
+  <div class="section-title">🔤 Mots fléchés</div>
+  <div class="card">
+    <div class="card-story">
+      Jade commence sa quête. La fée Argentée lui montre une image et lui pose des questions. À chaque bonne réponse, elle lui donne une clef !
+    </div>
+    <div class="consigne">Retrouve tous les mots liés à l'argent et replace-les dans la grille :</div>
+
+    <table id="cwTable"></table>
+
+    <div style="display:flex; gap:30px; flex-wrap:wrap; margin-top:6px;">
+      <div class="clue-group">
+        <h4>Vertical :</h4>
+        <ul>
+          <li><span>1.</span> Animal de la ferme</li>
+          <li><span>4.</span> Le père Noël les distribue</li>
+        </ul>
+      </div>
+      <div class="clue-group">
+        <h4>Horizontal :</h4>
+        <ul>
+          <li><span>2.</span> Rondes et dorées</li>
+          <li><span>3.</span> Ce que dirait un objet voulant être vendu</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="btn-check" onclick="checkCrossword()">✅ Vérifier la grille</button>
+    <div class="feedback" id="cwFeedback"></div>
+  </div>
+
+  <!-- EXPRESSIONS -->
+  <div class="section-title">💬 À chaque idée, son expression</div>
+  <div class="card">
+    <div class="card-story">
+      Jade atterrit dans la forêt des billets. Elle rencontre l'infâme gnôme Radin ! Ne tombe pas dans son piège : relie les expressions à leur bonne signification.
+    </div>
+    <div class="consigne">Relie chaque expression à sa définition en cliquant dessus :</div>
+    <div class="match-container">
+      <div class="match-col" id="leftCol">
+        <div class="match-item" data-id="e1" onclick="selectExpr(this,'left')">Jeter l'argent par les fenêtres</div>
+        <div class="match-item" data-id="e2" onclick="selectExpr(this,'left')">Vouloir le beurre et l'argent du beurre</div>
+        <div class="match-item" data-id="e3" onclick="selectExpr(this,'left')">Avoir des oursins dans les poches</div>
+        <div class="match-item" data-id="e4" onclick="selectExpr(this,'left')">L'argent ne fait pas le bonheur</div>
+        <div class="match-item" data-id="e5" onclick="selectExpr(this,'left')">Il n'y a pas de petites économies</div>
+      </div>
+      <div class="match-col" id="rightCol">
+        <div class="match-item def" data-id="d3" onclick="selectExpr(this,'right')">Vouloir gagner sur tous les plans</div>
+        <div class="match-item def" data-id="d1" onclick="selectExpr(this,'right')">Ce n'est pas la richesse qui rend heureux</div>
+        <div class="match-item def" data-id="d5" onclick="selectExpr(this,'right')">Faire le plus d'économies possibles</div>
+        <div class="match-item def" data-id="d2" onclick="selectExpr(this,'right')">Dépenser sans compter et sans utilité</div>
+        <div class="match-item def" data-id="d4" onclick="selectExpr(this,'right')">Être radin</div>
+      </div>
+    </div>
+    <div id="match-feedback" style="margin-top:12px; font-weight:700; font-size:1rem;"></div>
+    <button class="btn-check" style="margin-top:14px;" onclick="checkMatching()">✅ Vérifier les associations</button>
+  </div>
+
+  <!-- TEXTE À TROUS -->
+  <div class="section-title">📝 Le texte à trous</div>
+  <div class="card">
+    <div class="card-story">
+      Jade arrive au pont suspendu entre les Montagnes de la Ruine. Peut-elle compter sur toi ? Complète les phrases pour traverser le pont !
+    </div>
+    <div class="consigne">Clique sur un mot dans la banque, puis clique sur le trou où le placer :</div>
+
+    <!-- Mots dans un ordre mélangé -->
+    <div class="word-bank">
+      <div class="word-chip" data-word="voler"          onclick="pickWord(this)">Voler</div>
+      <div class="word-chip" data-word="épargne"        onclick="pickWord(this)">Épargne</div>
+      <div class="word-chip" data-word="travaillant"    onclick="pickWord(this)">Travaillant</div>
+      <div class="word-chip" data-word="perdre"         onclick="pickWord(this)">Perdre</div>
+      <div class="word-chip" data-word="mettre de côté" onclick="pickWord(this)">Mettre de côté</div>
+      <div class="word-chip" data-word="gagner"         onclick="pickWord(this)">Gagner</div>
+      <div class="word-chip" data-word="prison"         onclick="pickWord(this)">Prison</div>
+      <div class="word-chip" data-word="acheter"        onclick="pickWord(this)">Acheter</div>
+    </div>
+
+    <div class="fill-text">
+      L'argent se gagne le plus souvent en
+      <span class="blank" data-answer="travaillant" onclick="fillBlank(this)">___________</span>.
+      <br><br>
+      Mais il arrive qu'en jouant à la loterie, on puisse le
+      <span class="blank" data-answer="gagner" onclick="fillBlank(this)">___________</span>.
+      <br><br>
+      Avec cet argent, nous devons
+      <span class="blank" data-answer="acheter" onclick="fillBlank(this)">___________</span>
+      des choses pour vivre. Et parfois il faut en
+      <span class="blank" data-answer="mettre de côté" onclick="fillBlank(this)">___________</span>
+      pour s'acheter des objets de valeur. On appelle cela l'
+      <span class="blank" data-answer="épargne" onclick="fillBlank(this)">___________</span>.
+      <br><br>
+      <span class="blank" data-answer="voler" onclick="fillBlank(this)">___________</span>
+      de l'argent ne sert à rien car nous risquons la
+      <span class="blank" data-answer="prison" onclick="fillBlank(this)">___________</span>.
+      Attention aussi à bien le mettre en lieu sûr pour ne pas le
+      <span class="blank" data-answer="perdre" onclick="fillBlank(this)">___________</span>.
+    </div>
+
+    <button class="btn-check" style="margin-top:16px;" onclick="checkFillBlanks()">✅ Vérifier le texte</button>
+    <div class="feedback" id="fillFeedback"></div>
+  </div>
+
+  <!-- CHARADE -->
+  <div class="section-title">🧝 La Charade de l'Elfe</div>
+  <div class="card">
+    <div class="card-story">
+      Euro, le gardien de la grotte du Calcul, parle uniquement sous forme d'énigmes. Aide Jade à résoudre cette charade pour obtenir la clef !
+    </div>
+    <div class="charade-box">
+      <p><em>Mon premier est un ensemble de lettres.</em></p>
+      <p><em>Mon second est au milieu de la figure.</em></p>
+      <p><strong>Que suis-je ?</strong></p>
+    </div>
+    <div class="charade-input-row">
+      <input class="charade-input" id="charadeInput" type="text" placeholder="Ta réponse..." maxlength="20">
+      <button class="btn-check" onclick="checkCharade()">✅ Vérifier</button>
+    </div>
+    <div class="feedback" id="charadeFeedback"></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== MATHÉMATIQUES ===== -->
+<div class="section-block">
+  <div class="section-label math">🔢 MATHÉMATIQUES</div>
+
+  <!-- MÉLI-MÉLO DE CALCULS -->
+  <div class="section-title">🧮 Méli-mélo de calculs</div>
+  <div class="card">
+    <div class="card-story">
+      L'ogre Pythagrogne est endormi dans la grotte du Calcul. Résous les calculs sans le réveiller ! Écris l'opération en ligne avec le résultat.
+    </div>
+
+    <div class="calc-cols">
+      <div class="calc-sub">
+        <div class="calc-problem">
+          J'achète un tapis volant à 9,50 € et un tapis volant à 5,50 €.<br>
+          Le prix des 2 tapis sera de <input type="text" id="c1" placeholder="?"> €<br><br>
+          Ma mère me donne 8,50 € pour acheter un livre de maléfices mais je perds 1,80 € en chemin.<br>
+          Il me reste <input type="text" id="c2" placeholder="?"> €<br><br>
+          Il me faut 4 flacons de potion à 3 € le flacon.<br>
+          Le prix des 4 flacons sera de <input type="text" id="c3" placeholder="?"> €<br><br>
+          2 figurines du gnôme Radin sont à 9,50 € l'unité.<br>
+          Le prix des 2 figurines est de <input type="text" id="c4" placeholder="?"> €<br><br>
+          Jade a une réduction de 2,43 € sur le prix des 2 figurines.<br>
+          Elle va donc payer au total <input type="text" id="c5" placeholder="?"> €
+        </div>
+      </div>
+      <div class="calc-sub">
+        <div class="calc-problem">
+          J'achète un tapis volant à 9,99 € et un tapis volant à 5,99 €.<br>
+          Le prix des 2 tapis sera de <input type="text" id="c6" placeholder="?"> €<br><br>
+          1 sac de 3 kg de poudre magique coûte 9 €.<br>
+          Le prix d'1 kg de poudre magique est de <input type="text" id="c7" placeholder="?"> €<br><br>
+          Il me faut 3 flacons de potion à 2,99 € le flacon.<br>
+          Le prix des 3 flacons sera de <input type="text" id="c8" placeholder="?"> €<br><br>
+          2 figurines du gnôme Radin sont à 9,99 € l'unité.<br>
+          Le prix des 2 figurines est de <input type="text" id="c9" placeholder="?"> €<br><br>
+          Jade a une réduction de 2,43 € sur le prix des 2 figurines.<br>
+          Elle va donc payer au total <input type="text" id="c10" placeholder="?"> €
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-check blue" style="margin-top:16px;" onclick="checkCalcs()">✅ Vérifier les calculs</button>
+    <div class="feedback" id="calcFeedback"></div>
+  </div>
+
+  <!-- BUDGET DE JADE -->
+  <div class="section-title">💰 Calcule le budget de Jade</div>
+  <div class="card">
+    <div class="card-story">
+      Jade se retrouve dans une brocante remplie de clefs dorées. La dame vend les clefs très cher. Aide Jade à calculer son budget !
+    </div>
+
+    <div class="consigne">
+      La clef coûte 65 €. Jade a 195 €. Si elle voulait tout dépenser, combien de clefs pourrait-elle acheter ?
+      <br><span style="font-weight:400; color:#666; font-size:0.9rem;">Effectue le calcul en utilisant une division.</span>
+    </div>
+    <div class="qcm-options" id="budgetQ1">
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ1',false)"><div class="qcm-radio"></div>2 clefs</div>
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ1',true)"><div class="qcm-radio"></div>3 clefs</div>
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ1',false)"><div class="qcm-radio"></div>6 clefs</div>
+    </div>
+
+    <div class="consigne" style="margin-top:20px;">
+      Jade décide de n'acheter qu'une seule clef. Combien d'argent lui reste-t-il ?
+      <br><span style="font-weight:400; color:#666; font-size:0.9rem;">Effectue le calcul en utilisant une soustraction.</span>
+    </div>
+    <div class="qcm-options" id="budgetQ2">
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ2',true)"><div class="qcm-radio"></div>130 €</div>
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ2',false)"><div class="qcm-radio"></div>136 €</div>
+      <div class="qcm-option" onclick="selectQCM(this,'budgetQ2',false)"><div class="qcm-radio"></div>146 €</div>
+    </div>
+
+    <hr style="border:none; border-top:1px dashed #ddd; margin:20px 0;">
+
+    <div class="calc-cols">
+      <div class="calc-sub">
+        <p style="font-size:0.95rem; margin-bottom:12px; font-weight:700; color:var(--bleu);">
+          S'il reste 40 € à Jade après avoir acheté la clef, combien lui restera-t-il d'argent à dépenser si elle veut en économiser la moitié ?
+        </p>
+        <div class="qcm-options" id="budgetQ3">
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ3',false)"><div class="qcm-radio"></div>10 €</div>
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ3',true)"><div class="qcm-radio"></div>20 €</div>
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ3',false)"><div class="qcm-radio"></div>25 €</div>
+        </div>
+      </div>
+      <div class="calc-sub">
+        <p style="font-size:0.95rem; margin-bottom:12px; font-weight:700; color:var(--bleu);">
+          S'il reste 130 € à Jade après avoir acheté la clef, combien lui restera-t-il d'argent à dépenser si elle veut en économiser 1/3 ?
+        </p>
+        <div class="qcm-options" id="budgetQ4">
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ4',false)"><div class="qcm-radio"></div>43,33 €</div>
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ4',false)"><div class="qcm-radio"></div>130 €</div>
+          <div class="qcm-option" onclick="selectQCM(this,'budgetQ4',true)"><div class="qcm-radio"></div>86,66 €</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-check blue" style="margin-top:16px;" onclick="checkBudget()">✅ Vérifier</button>
+    <div class="feedback" id="budgetFeedbackAll"></div>
+  </div>
+
+  <!-- DIVIZEURO -->
+  <div class="section-title">🐉 Les questions de Divizeuro</div>
+  <div class="card">
+    <div class="card-story">
+      Divizeuro le centaure bloque la sortie de la grotte ! Il demande 38,80 € et ne rend pas la monnaie. Il accepte les billets de 10 € et de 20 €, et les pièces de 1 €, 2 €, 20 centimes, 10 centimes, 5 centimes, 1 centime.
+      <br><br><strong>Attention : tu ne pourras pas utiliser plus de 50 pièces</strong> (c'est ce que l'on appelle le pouvoir libératoire).
+    </div>
+
+    <div class="consigne">Dis-lui quels billets et pièces donner pour qu'il ait son argent. Plusieurs réponses sont possibles :</div>
+
+    <div style="background:#f9f9f9; border-radius:12px; padding:16px; margin-bottom:14px;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap:12px;">
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:var(--bleu); font-size:1rem; margin-bottom:6px;">Billet 20 €</div>
+          <input type="number" min="0" max="5" value="0" id="b20" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:var(--bleu); font-size:1rem; margin-bottom:6px;">Billet 10 €</div>
+          <input type="number" min="0" max="5" value="0" id="b10" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:var(--orange); font-size:1rem; margin-bottom:6px;">Pièce 2 €</div>
+          <input type="number" min="0" max="20" value="0" id="p2" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:var(--orange); font-size:1rem; margin-bottom:6px;">Pièce 1 €</div>
+          <input type="number" min="0" max="20" value="0" id="p1" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:#888; font-size:1rem; margin-bottom:6px;">Pièce 20 ct</div>
+          <input type="number" min="0" max="20" value="0" id="p020" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:#888; font-size:1rem; margin-bottom:6px;">Pièce 10 ct</div>
+          <input type="number" min="0" max="20" value="0" id="p010" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:#888; font-size:1rem; margin-bottom:6px;">Pièce 5 ct</div>
+          <input type="number" min="0" max="20" value="0" id="p005" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:#888; font-size:1rem; margin-bottom:6px;">Pièce 1 ct</div>
+          <input type="number" min="0" max="20" value="0" id="p001" style="width:60px; border:2px solid #c0cfe8; border-radius:8px; padding:5px; font-size:1.1rem; text-align:center;">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-check blue" onclick="checkPayment()">✅ Valider le paiement</button>
+    <div class="feedback" id="paymentFeedback"></div>
+
+    <hr style="border:none; border-top:1px dashed #ddd; margin:22px 0;">
+
+    <div class="consigne">Jade se demande si elle a assez de billets. S'il lui en manque, peut-elle photocopier les billets pour payer le centaure ?</div>
+    <div class="qcm-options" id="fakeBillQ">
+      <div class="qcm-option" onclick="selectQCM(this,'fakeBillQ',false)"><div class="qcm-radio"></div>OUI</div>
+      <div class="qcm-option" onclick="selectQCM(this,'fakeBillQ',true)"><div class="qcm-radio"></div>NON</div>
+    </div>
+
+    <div class="consigne" style="margin-top:18px;">Que risque-t-on si on fabrique des faux billets ?</div>
+    <div class="qcm-options" id="fakeBillPeine">
+      <div class="qcm-option" onclick="selectQCM(this,'fakeBillPeine',true)"><div class="qcm-radio"></div>Une peine de prison de 30 ans et une amende de 450 000 €</div>
+      <div class="qcm-option" onclick="selectQCM(this,'fakeBillPeine',false)"><div class="qcm-radio"></div>L'interdiction d'utiliser de l'argent pendant 50 ans</div>
+      <div class="qcm-option" onclick="selectQCM(this,'fakeBillPeine',false)"><div class="qcm-radio"></div>On ne risque rien</div>
+    </div>
+    <button class="btn-check rouge" style="margin-top:14px;" onclick="checkFakeBill()">✅ Vérifier</button>
+    <div class="feedback" id="fakeBillFeedback"></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== CULTURE GÉNÉRALE ===== -->
+<div class="section-block">
+  <div class="section-label culture">🌍 CULTURE GÉNÉRALE</div>
+
+  <!-- QUI SUIS-JE -->
+  <div class="section-title">🏦 Qui suis-je ?</div>
+  <div class="card">
+    <div class="card-story">
+      Le grand Mage Merlinor attend Jade à la Cascade de Lingots d'Or. Impressionne-le avec tes connaissances !
+    </div>
+    <div class="consigne">Qui a créé la Banque de France ?</div>
+    <div class="qcm-options" id="banqueQ">
+      <div class="qcm-option" onclick="selectQCM(this,'banqueQ',false)"><div class="qcm-radio"></div>Charles de Gaulle, qui était président de la République</div>
+      <div class="qcm-option" onclick="selectQCM(this,'banqueQ',true)"><div class="qcm-radio"></div>Napoléon I<sup>er</sup>, qui était l'empereur des Français</div>
+      <div class="qcm-option" onclick="selectQCM(this,'banqueQ',false)"><div class="qcm-radio"></div>Louis XIV, qui était roi de France</div>
+    </div>
+    <button class="btn-check green" style="margin-top:14px;" onclick="checkBanque()">✅ Vérifier</button>
+    <div class="feedback" id="banqueFbk"></div>
+    <div id="banqueInfo" style="display:none; margin-top:10px; background:#e8f0fb; padding:12px; border-radius:8px; font-size:0.92rem; color:var(--bleu);">
+      ✅ La Banque de France a été créée en <strong>1800</strong> par Napoléon Bonaparte (Napoléon I<sup>er</sup>).
+    </div>
+  </div>
+
+  <!-- TROUVE LE BILLET -->
+  <div class="section-title">💵 Trouve le billet</div>
+  <div class="card">
+    <div class="consigne">Quelle est la monnaie des États-Unis ? Entoure le bon billet :</div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:14px;">
+      <div class="billet-card" id="billet_dollar" onclick="selectBillet('dollar')" style="border-color:#5a8a5a; background:#f0faf0; flex:1; min-width:160px;">
+        <div class="billet-valeur" style="color:#2a5a2a;">$100</div>
+        <div class="billet-label">THE UNITED STATES OF AMERICA</div>
+      </div>
+      <div class="billet-card" id="billet_pound" onclick="selectBillet('pound')" style="border-color:#8a5a5a; background:#faf0f0; flex:1; min-width:160px;">
+        <div class="billet-valeur" style="color:#5a2a2a;">£20</div>
+        <div class="billet-label">Twenty Pounds – Bank of England</div>
+      </div>
+      <div class="billet-card" id="billet_euro" onclick="selectBillet('euro')" style="border-color:#5a5a8a; background:#f0f0fa; flex:1; min-width:160px;">
+        <div class="billet-valeur" style="color:#2a2a5a;">10 €</div>
+        <div class="billet-label">EURO – Banque Centrale Européenne</div>
+      </div>
+    </div>
+    <button class="btn-check green" style="margin-top:14px;" onclick="checkBillet()">✅ Vérifier</button>
+    <div class="feedback" id="billetFeedback"></div>
+  </div>
+
+  <!-- COULEURS -->
+  <div class="section-title">🎨 Redonne-leur de la couleur !</div>
+  <div class="card">
+    <div class="consigne">Attribue à chaque billet euro sa couleur réelle :</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-top:14px;">
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">200 €</div>
+        <select data-answer="jaune" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">100 €</div>
+        <select data-answer="vert" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">50 €</div>
+        <select data-answer="orange" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">20 €</div>
+        <select data-answer="bleu" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">10 €</div>
+        <select data-answer="rouge" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--bleu);">5 €</div>
+        <select data-answer="gris" onchange="checkColor(this)" style="margin-top:6px; padding:7px 12px; border:2px solid #c0cfe8; border-radius:8px; font-size:0.95rem; width:100%;">
+          <option value="">Choisir...</option>
+          <option value="jaune">Jaune</option><option value="vert">Vert</option>
+          <option value="orange">Orange</option><option value="bleu">Bleu</option>
+          <option value="rouge">Rouge</option><option value="gris">Gris</option>
+        </select>
+      </div>
+    </div>
+    <p style="margin-top:10px; font-size:0.82rem; color:#999;">
+      Source : Banque Centrale Européenne – <a href="https://www.ecb.europa.eu/euro/banknotes/html/index.fr.html" target="_blank" style="color:var(--bleu-clair);">ecb.europa.eu</a>
+    </p>
+    <button class="btn-check green" style="margin-top:14px;" onclick="checkColors()">✅ Vérifier les couleurs</button>
+    <div class="feedback" id="colorFeedback"></div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="final-box">
+  <div class="final-card">
+    <span class="coffre-emoji">🏆</span>
+    <h2>As-tu assez de clefs ?</h2>
+    <p>Il faut 15 clefs pour ouvrir le coffre-fort de Jade. Compare tes réponses avec la correction de ton cahier !</p>
+    <div id="finalScore" style="font-family:'Fredoka One',cursive; font-size:2rem; margin:16px 0; color:var(--jaune);">0 / 15 clefs</div>
+    <div id="finalMsg" style="font-size:1.1rem; opacity:0.9;"></div>
+  </div>
+</div>
+
+<script>
+// ===== SCORE =====
+let score = 0;
+const maxScore = 15;
+let awarded = {};
+
+function awardKey(id, pts) {
+  if (!awarded[id]) {
+    awarded[id] = pts;
+    score = Math.min(maxScore, score + pts);
+    updateScoreDisplay();
+  }
+}
+
+function updateScoreDisplay() {
+  document.querySelectorAll('.key-icon').forEach((k,i) => k.classList.toggle('earned', i < score));
+  document.getElementById('scoreTotal').textContent = score + ' / ' + maxScore;
+  document.getElementById('finalScore').textContent = score + ' / ' + maxScore + ' clefs';
+  const msg = document.getElementById('finalMsg');
+  if      (score >= 15) msg.textContent = '🎉 Félicitations ! Tu peux ouvrir le coffre !';
+  else if (score >= 10) msg.textContent = '👍 Très bien ! Continue encore un peu !';
+  else if (score >= 5)  msg.textContent = '💪 Bon début ! Continue ta quête !';
+  else                  msg.textContent = '🗝️ Collecte des clefs en répondant aux questions !';
+}
+
+window.onload = function() {
+  const kd = document.getElementById('keysDisplay');
+  for (let i = 0; i < maxScore; i++) {
+    const k = document.createElement('span');
+    k.className = 'key-icon';
+    k.textContent = '🗝️';
+    kd.appendChild(k);
+  }
+  buildCrossword();
+};
+
+// ===== MOTS FLÉCHÉS =====
+// Grille 10 lignes × 12 cols. 4 intersections vérifiées :
+// COCHON[0]=C  croise ACHETEMOI[1]=C  à (row=2, col=3)
+// COCHON[2]=C  croise PIECES[3]=C     à (row=4, col=3)
+// CADEAUX[1]=A croise ACHETEMOI[0]=A  à (row=2, col=2)
+// CADEAUX[3]=E croise PIECES[2]=E     à (row=4, col=2)
+//
+// 1-V: COCHON     col=3, row=2  (6 lettres)
+// 2-H: PIECES     col=0, row=4  (6 lettres)
+// 3-H: ACHETE-MOI col=2, row=2  (10 chars avec tiret)
+// 4-V: CADEAUX    col=2, row=1  (7 lettres)
+//
+// Le tiret est affiché en position col=8 (col_achete+6) mais n'est pas une lettre à saisir
+
+const cwWords = [
+  { word:'COCHON',    dir:'V', row:2, col:3, num:1 },
+  { word:'PIECES',    dir:'H', row:4, col:0, num:2 },
+  { word:'ACHETEMOI', dir:'H', row:2, col:2, num:3, tiret:6 },
+  { word:'CADEAUX',   dir:'V', row:1, col:2, num:4 },
+];
+// cwMap : key "r,c" → { letter, nums[], tiret? }
+const cwMap = {};
+cwWords.forEach(w => {
+  let letterIdx = 0;
+  const totalChars = w.tiret ? w.word.length + 1 : w.word.length; // +1 for tiret cell
+  let charPos = 0; // position in display (including tiret)
+  for (let i = 0; i < w.word.length; i++) {
+    // If this word has a tiret and we've reached the tiret position, skip one display cell
+    const displayPos = (w.tiret && i >= w.tiret) ? i + 1 : i;
+    const r = w.dir==='V' ? w.row + displayPos : w.row;
+    const c = w.dir==='H' ? w.col + displayPos : w.col;
+    const k = r+','+c;
+    if (!cwMap[k]) cwMap[k] = { letter: w.word[i], nums: [], tiretCell: false };
+    if (i===0) cwMap[k].nums.push(w.num);
+  }
+  // Mark the tiret cell
+  if (w.tiret !== undefined) {
+    const tr_r = w.dir==='V' ? w.row + w.tiret : w.row;
+    const tr_c = w.dir==='H' ? w.col + w.tiret : w.col;
+    const k = tr_r+','+tr_c;
+    if (!cwMap[k]) cwMap[k] = { letter: null, nums: [], tiretCell: true };
+    else cwMap[k].tiretCell = true;
+  }
+});
+
+function buildCrossword() {
+  const table = document.getElementById('cwTable');
+  const ROWS=10, COLS=13;
+  for (let r=0; r<ROWS; r++) {
+    const tr = document.createElement('tr');
+    for (let c=0; c<COLS; c++) {
+      const td = document.createElement('td');
+      const k = r+','+c;
+      if (cwMap[k]) {
+        td.className = 'ac';
+        if (cwMap[k].tiretCell && !cwMap[k].letter) {
+          // Pure tiret cell
+          td.style.background = '#e0e0e0';
+          td.style.border = '2px solid #999';
+          td.style.borderRadius = '4px';
+          td.innerHTML = '<span style="font-family:Fredoka One,cursive;font-size:1.2rem;color:#555;">–</span>';
+        } else {
+          if (cwMap[k].nums.length) {
+            const n = document.createElement('span');
+            n.className = 'cn';
+            n.textContent = cwMap[k].nums.join('/');
+            td.appendChild(n);
+          }
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.maxLength = 1;
+          inp.dataset.answer = cwMap[k].letter;
+          td.appendChild(inp);
+        }
+      }
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+}
+
+function checkCrossword() {
+  const inputs = document.querySelectorAll('#cwTable input');
+  let correct=0, total=inputs.length;
+  inputs.forEach(inp => {
+    const td = inp.parentElement;
+    td.classList.remove('ok','ko');
+    if (inp.value.toUpperCase() === inp.dataset.answer) { td.classList.add('ok'); correct++; }
+    else td.classList.add('ko');
+  });
+  const fb = document.getElementById('cwFeedback');
+  if (correct===total) {
+    fb.className='feedback show ok';
+    fb.textContent='🎉 Parfait ! Tu as trouvé tous les mots ! +4 clefs !';
+    awardKey('crossword',4);
+  } else {
+    fb.className='feedback show ko';
+    fb.textContent=correct+'/'+total+' lettres correctes. Réessaie !';
+  }
+}
+
+// ===== EXPRESSIONS =====
+const correctPairs = { e1:'d2', e2:'d3', e3:'d4', e4:'d1', e5:'d5' };
+let selLeft=null, selRight=null, matchedPairs={};
+
+function selectExpr(el, side) {
+  if (el.classList.contains('matched')) return;
+  if (side==='left') {
+    document.querySelectorAll('#leftCol .match-item').forEach(x=>{ if (!x.classList.contains('matched')) x.classList.remove('selected'); });
+    el.classList.add('selected'); selLeft=el.dataset.id;
+  } else {
+    document.querySelectorAll('#rightCol .match-item').forEach(x=>{ if (!x.classList.contains('matched')) x.classList.remove('selected'); });
+    el.classList.add('selected'); selRight=el.dataset.id;
+  }
+  if (selLeft && selRight) {
+    const fb = document.getElementById('match-feedback');
+    if (correctPairs[selLeft]===selRight) {
+      document.querySelector('[data-id="'+selLeft+'"]').classList.replace('selected','matched');
+      document.querySelector('[data-id="'+selRight+'"]').classList.replace('selected','matched');
+      matchedPairs[selLeft]=selRight;
+      fb.textContent='✅ Bonne association !'; fb.style.color='#27ae60';
+    } else {
+      document.querySelector('[data-id="'+selLeft+'"]').classList.remove('selected');
+      document.querySelector('[data-id="'+selRight+'"]').classList.remove('selected');
+      fb.textContent='❌ Mauvaise association, réessaie !'; fb.style.color='#c0392b';
+    }
+    selLeft=null; selRight=null;
+  }
+}
+
+function checkMatching() {
+  const total=Object.keys(correctPairs).length;
+  const matched=Object.keys(matchedPairs).length;
+  const fb=document.getElementById('match-feedback');
+  if (matched===total) {
+    fb.textContent='🎉 Toutes les expressions sont correctement reliées ! +5 clefs !'; fb.style.color='#27ae60';
+    awardKey('matching',5);
+  } else {
+    fb.textContent=matched+'/'+total+' associations correctes. Continue !'; fb.style.color='#c0392b';
+  }
+}
+
+// ===== TEXTE À TROUS =====
+let pickedWord=null;
+
+function pickWord(el) {
+  if (el.classList.contains('used')) return;
+  document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  pickedWord=el;
+}
+
+function fillBlank(el) {
+  if (!pickedWord) { alert('Clique d\'abord sur un mot dans la banque !'); return; }
+  if (el.dataset.filled) {
+    const prev=document.querySelector('.word-chip[data-word="'+el.dataset.filled+'"]');
+    if (prev) prev.classList.remove('used');
+  }
+  const w=pickedWord.dataset.word;
+  el.textContent=w.charAt(0).toUpperCase()+w.slice(1);
+  el.dataset.filled=w;
+  el.style.color='var(--bleu)'; el.style.borderBottomColor='var(--bleu)';
+  pickedWord.classList.add('used'); pickedWord.classList.remove('active');
+  pickedWord=null;
+}
+
+function checkFillBlanks() {
+  const blanks=document.querySelectorAll('.blank');
+  let correct=0;
+  blanks.forEach(b=>{
+    if ((b.dataset.filled||'').toLowerCase()===b.dataset.answer.toLowerCase()) {
+      b.style.color='#27ae60'; b.style.borderBottomColor='#27ae60'; correct++;
+    } else {
+      b.style.color='#c0392b'; b.style.borderBottomColor='#c0392b';
+    }
+  });
+  const fb=document.getElementById('fillFeedback');
+  if (correct===blanks.length) {
+    fb.className='feedback show ok'; fb.textContent='🎉 Bravo ! Texte complété ! +3 clefs !';
+    awardKey('fill',3);
+  } else {
+    fb.className='feedback show ko'; fb.textContent=correct+'/'+blanks.length+' mots corrects. Réessaie !';
+  }
+}
+
+// ===== CHARADE =====
+function checkCharade() {
+  const val=document.getElementById('charadeInput').value.trim().toUpperCase();
+  const fb=document.getElementById('charadeFeedback');
+  if (['MONNAIE','BILLET'].includes(val)) {
+    fb.className='feedback show ok'; fb.textContent='🎉 Bien joué ! +1 clef !';
+    awardKey('charade',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent='❌ Pas tout à fait... Réfléchis encore !';
+  }
+}
+
+// ===== CALCULS =====
+const calcAnswers={
+  c1:['15','15,00','15.00'],
+  c2:['6,70','6.70','6,7'],
+  c3:['12','12,00'],
+  c4:['19','19,00'],
+  c5:['16,57','16.57'],
+  c6:['15,98','15.98'],
+  c7:['3','3,00'],
+  c8:['8,97','8.97'],
+  c9:['19,98','19.98'],
+  c10:['17,55','17.55'],
+};
+function checkCalcs() {
+  let correct=0, total=0;
+  Object.keys(calcAnswers).forEach(id=>{
+    const inp=document.getElementById(id); if (!inp) return; total++;
+    const val=inp.value.trim().replace('.',',');
+    if (calcAnswers[id].some(a=>a.replace('.',',')===val)) {
+      inp.style.borderBottomColor='#27ae60'; inp.style.color='#27ae60'; correct++;
+    } else {
+      inp.style.borderBottomColor='#c0392b'; inp.style.color='#c0392b';
+    }
+  });
+  const fb=document.getElementById('calcFeedback');
+  if (correct>=8) {
+    fb.className='feedback show ok'; fb.textContent='🎉 '+correct+'/'+total+' calculs corrects ! +2 clefs !';
+    awardKey('calcs',2);
+  } else {
+    fb.className='feedback show ko'; fb.textContent=correct+'/'+total+' calculs corrects. Réessaie !';
+  }
+}
+
+// ===== QCM =====
+function selectQCM(el, gId, isCorrect) {
+  const g=document.getElementById(gId); if (!g) return;
+  g.querySelectorAll('.qcm-option').forEach(o=>o.classList.remove('correct','wrong'));
+  el.classList.add(isCorrect?'correct':'wrong');
+}
+
+// ===== BUDGET =====
+function checkBudget() {
+  let ok=0;
+  ['budgetQ1','budgetQ2','budgetQ3','budgetQ4'].forEach(id=>{
+    if (document.querySelector('#'+id+' .correct')) ok++;
+  });
+  const fb=document.getElementById('budgetFeedbackAll');
+  if (ok>=3) {
+    fb.className='feedback show ok'; fb.textContent='🎉 '+ok+'/4 bonnes réponses ! +1 clef !';
+    awardKey('budget',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent=ok+'/4 bonnes réponses. Réessaie !';
+  }
+}
+
+// ===== PAIEMENT =====
+function checkPayment() {
+  const vals={b20:20,b10:10,p2:2,p1:1,p020:.20,p010:.10,p005:.05,p001:.01};
+  let total=0, coins=0;
+  Object.keys(vals).forEach(id=>{
+    const v=parseInt(document.getElementById(id).value)||0;
+    total+=v*vals[id];
+    if (id.startsWith('p')) coins+=v;
+  });
+  const fb=document.getElementById('paymentFeedback');
+  if (Math.abs(total-38.80)<0.005 && coins<=50) {
+    fb.className='feedback show ok'; fb.textContent='🎉 Parfait ! Tu as payé exactement 38,80 € ! +1 clef !';
+    awardKey('payment',1);
+  } else if (coins>50) {
+    fb.className='feedback show ko'; fb.textContent='❌ Tu utilises '+coins+' pièces ! Maximum 50 (pouvoir libératoire).';
+  } else {
+    fb.className='feedback show ko'; fb.textContent='❌ Total : '+total.toFixed(2).replace('.',',')+'€. Il faut exactement 38,80 €.';
+  }
+}
+
+// ===== FAUX BILLETS =====
+function checkFakeBill() {
+  const q1=document.querySelector('#fakeBillQ .correct');
+  const q2=document.querySelector('#fakeBillPeine .correct');
+  const fb=document.getElementById('fakeBillFeedback');
+  if (q1&&q2) {
+    fb.className='feedback show ok'; fb.textContent='🎉 Correct ! Photocopier des billets est un crime de faux-monnayage. +1 clef !';
+    awardKey('fakebill',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent='❌ Relis les deux questions et choisis une réponse à chacune !';
+  }
+}
+
+// ===== BANQUE DE FRANCE =====
+function checkBanque() {
+  const sel=document.querySelector('#banqueQ .correct');
+  const fb=document.getElementById('banqueFbk');
+  if (sel) {
+    fb.className='feedback show ok'; fb.textContent='🎉 Bravo ! +1 clef !';
+    document.getElementById('banqueInfo').style.display='block';
+    awardKey('banque',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent='❌ Mauvaise réponse. Cherche encore !';
+  }
+}
+
+// ===== BILLET USA =====
+let selBillet=null;
+function selectBillet(id) {
+  ['dollar','pound','euro'].forEach(b=>{
+    const el=document.getElementById('billet_'+b);
+    el.classList.remove('selected'); el.style.opacity='0.65';
+  });
+  document.getElementById('billet_'+id).classList.add('selected');
+  document.getElementById('billet_'+id).style.opacity='1';
+  selBillet=id;
+}
+function checkBillet() {
+  const fb=document.getElementById('billetFeedback');
+  if (selBillet==='dollar') {
+    fb.className='feedback show ok'; fb.textContent='🎉 Correct ! Le dollar ($) est la monnaie des États-Unis. +1 clef !';
+    awardKey('billet',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent='❌ Pas tout à fait ! La livre (£) est anglaise, l\'euro (€) est européen.';
+  }
+}
+
+// ===== COULEURS =====
+function checkColor(el) {
+  if (!el.value) return;
+  el.style.borderColor = el.value===el.dataset.answer ? '#27ae60' : '#c0392b';
+  el.style.background  = el.value===el.dataset.answer ? '#d4edda' : '#fde8e8';
+}
+function checkColors() {
+  const selects=document.querySelectorAll('[data-answer]');
+  let correct=0;
+  selects.forEach(s=>{ if (s.value===s.dataset.answer) correct++; });
+  const fb=document.getElementById('colorFeedback');
+  if (correct>=5) {
+    fb.className='feedback show ok'; fb.textContent='🎉 '+correct+'/6 billets correctement colorés ! +1 clef !';
+    awardKey('colors',1);
+  } else {
+    fb.className='feedback show ko'; fb.textContent=correct+'/6 billets corrects. Continue !';
+  }
+}
+</script>
+</body>
+</html>
